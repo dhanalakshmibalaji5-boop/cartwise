@@ -1,0 +1,725 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CartWise – Compare Electronics Prices</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Sora:wght@600;700&display=swap" rel="stylesheet"><style>
+:root{--bg:#070d1c;--panel:#0d1730;--panel2:#12204a;--ln:#1e2d57;--tx:#c7d2ea;--mut:#8b9bc0;--wh:#fff;--cy:#22d3ee;--blue:#60a5fa;--pur:#7c3aed;--ok:#12b76a}
+*{box-sizing:border-box;margin:0}
+body{font:16px/1.6 'DM Sans',sans-serif;background:var(--bg);color:var(--tx);min-height:100vh}
+h1,h2,h3,.logo{font-family:Sora,sans-serif;color:var(--wh);line-height:1.25}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:3px solid var(--cy);outline-offset:2px}
+.w{max-width:1160px;margin:auto;padding:0 20px}
+header{background:rgba(7,13,28,.95);backdrop-filter:blur(8px);position:sticky;top:0;z-index:20;border-bottom:1px solid var(--ln)}
+.nv{display:flex;align-items:center;justify-content:space-between;height:66px;gap:16px}
+.logo{font-weight:700;font-size:1.35rem;white-space:nowrap}.logo i{font-style:normal;color:#a78bfa}
+nav{display:flex;gap:4px;align-items:center}
+nav a{color:var(--tx);padding:8px 14px;border-radius:10px;transition:.2s;font-weight:500;font-size:.95rem;white-space:nowrap}
+nav a:hover{background:var(--panel2);color:#fff}
+nav a.on{background:var(--pur);color:#fff}
+nav a.lg{border:1px solid var(--pur)}
+.mb{display:none;background:none;border:0;color:#fff;font-size:1.7rem;cursor:pointer;line-height:1}
+@media(max-width:900px){.mb{display:block}nav{display:none;position:absolute;top:66px;left:0;right:0;background:var(--bg);border-bottom:1px solid var(--ln);flex-direction:column;align-items:stretch;padding:12px 20px}nav.open{display:flex}}
+.btn{display:inline-block;background:var(--pur);color:#fff;border:0;border-radius:10px;padding:10px 18px;font:600 .9rem 'DM Sans',sans-serif;cursor:pointer;transition:.2s;text-align:center}
+.btn:hover{background:#6d28d9;transform:translateY(-1px)}
+.btn.lgb{padding:13px 24px;font-size:1rem;width:100%}
+.hero{padding:56px 0 24px;text-align:center}
+.hero h1{font-size:clamp(1.9rem,4.5vw,3rem);margin-bottom:10px}
+.hero p{max-width:620px;margin:0 auto 22px;color:var(--mut)}
+.sb{display:flex;background:var(--panel);border:1px solid var(--ln);border-radius:14px;padding:6px;max-width:540px;margin:auto}
+.sb input{flex:1;border:0;padding:0 14px;font:inherit;outline:0;min-width:0;background:none;color:var(--wh)}
+.sb input::placeholder{color:var(--mut)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:22px 0 6px}
+.chips button{border:1px solid var(--ln);background:var(--panel);color:var(--tx);padding:8px 16px;border-radius:99px;font:500 .9rem 'DM Sans',sans-serif;cursor:pointer;transition:.2s}
+.chips button:hover{border-color:var(--cy)}
+.chips button.on{background:var(--pur);border-color:var(--pur);color:#fff}
+.sec{padding:28px 0 40px}.sec h2{font-size:1.5rem;margin-bottom:4px}.sub{color:var(--mut);margin-bottom:22px}
+.pg{padding:36px 0 56px}
+.g{display:grid;gap:22px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+.g.s{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+.cat{background:var(--panel);border:1px solid var(--ln);border-radius:16px;padding:22px 10px;text-align:center;font-weight:600;color:var(--wh);transition:.25s}
+.cat span{display:block;font-size:2.1rem}.cat:hover{border-color:var(--cy);transform:translateY(-3px)}
+.bc{background:linear-gradient(180deg,var(--panel),var(--panel2));border:1px solid var(--ln);border-radius:22px;overflow:hidden;cursor:pointer;transition:.25s;display:flex;flex-direction:column;text-align:left;color:inherit;font:inherit;padding:0}
+.bc:hover,.bc:focus-visible{border-color:var(--cy);box-shadow:0 0 0 1px var(--cy),0 12px 34px rgba(34,211,238,.18);transform:translateY(-4px)}
+.im{height:200px;display:grid;place-items:center;font-size:4.2rem;background:radial-gradient(circle at 50% 40%,hsl(var(--h) 70% 30%),transparent 70%)}
+.im img{max-width:80%;max-height:170px;object-fit:contain;border-radius:10px}
+.bi{padding:16px 20px 22px}.bi h3{font-size:1.35rem}.bi small{display:block;color:var(--blue);font-weight:500;margin-top:2px}.bi em{font-style:normal;color:var(--mut);font-size:.85rem}
+.back{display:inline-block;margin:26px 0 8px;color:var(--cy);font-weight:600;cursor:pointer;background:none;border:0;font:600 .95rem 'DM Sans',sans-serif}
+.mc{background:var(--panel);border:1px solid var(--ln);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;transition:.25s}
+.mc:hover{border-color:#34457a;transform:translateY(-3px)}
+.mc .im{height:150px;font-size:3.4rem}
+.cb{padding:16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.cb h3{font-size:1.05rem}.rt{color:#fbbf24;font-weight:600;font-size:.9rem}
+.pr b{font:700 1.2rem Sora,sans-serif;color:var(--wh)}.pr s{color:var(--mut);margin:0 8px;font-size:.9rem}.pr em{font-style:normal;color:#34d399;font-weight:600;font-size:.85rem}
+.pills span{background:#16264f;color:var(--blue);border-radius:99px;padding:2px 10px;font-size:.76rem;margin:0 6px 6px 0;display:inline-block}
+.mc .btn{margin-top:auto}
+.why .card,.ins{background:var(--panel);border:1px solid var(--ln);border-radius:18px;padding:22px}
+.why span{font-size:1.8rem}.why h3{margin:6px 0}
+.empty{text-align:center;padding:40px;color:var(--mut);background:var(--panel);border-radius:18px;grid-column:1/-1}
+dialog{border:1px solid var(--ln);border-radius:20px;padding:24px;width:min(720px,94vw);background:var(--panel);color:var(--tx);box-shadow:0 24px 60px rgba(0,0,0,.6)}
+dialog::backdrop{background:rgba(2,6,23,.75)}
+.x{float:right;border:0;background:#16264f;color:#fff;border-radius:50%;width:34px;height:34px;font-size:1.2rem;cursor:pointer}
+.mh{display:flex;gap:16px;align-items:center;margin-bottom:12px}
+.mh .im{height:84px;width:84px;font-size:2.4rem;border-radius:16px;flex:none}
+.ft{columns:2;padding-left:18px;margin:8px 0 18px}
+.tw{overflow-x:auto;margin:10px 0}table{width:100%;border-collapse:collapse}
+th,td{padding:12px 10px;text-align:left;border-bottom:1px solid var(--ln);white-space:nowrap}
+tr.best{background:rgba(18,183,106,.14)}.tag{background:var(--ok);color:#fff;border-radius:99px;padding:2px 10px;font-size:.78rem;font-weight:600}
+.mut{color:var(--mut)}
+label.f{display:block;font-weight:600;color:var(--wh);margin:14px 0 6px;font-size:.9rem}
+input,select{width:100%;padding:11px 12px;border:1px solid var(--ln);border-radius:10px;font:inherit;background:#0a1329;color:var(--wh)}
+select option{background:#0a1329}
+input[type=checkbox],input[type=radio]{width:auto}
+.fm{background:var(--panel);border:1px solid var(--ln);border-radius:20px;padding:24px}
+.fg2{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0 16px}
+.uc{display:flex;flex-wrap:wrap;gap:8px}.uc label{cursor:pointer}.uc input{position:absolute;opacity:0}
+.uc span{display:block;padding:9px 16px;border:1px solid var(--ln);border-radius:99px;font-weight:500}
+.uc input:checked+span{background:var(--pur);color:#fff;border-color:var(--pur)}.uc input:focus-visible+span{outline:3px solid var(--cy)}
+.rc{display:grid;grid-template-columns:180px 1fr;gap:20px;background:var(--panel);border:1px solid var(--ln);border-radius:20px;padding:18px;margin-bottom:18px}
+@media(max-width:700px){.rc{grid-template-columns:1fr}}
+.rc .im{height:100%;min-height:140px;border-radius:14px;font-size:3.6rem}
+.badge{background:var(--pur);color:#fff;border-radius:99px;padding:3px 12px;font-size:.78rem;font-weight:600;display:inline-block}
+.why2{background:#12204a;border-radius:12px;padding:12px 14px;margin:10px 0}.why2 ul{padding-left:18px}
+.mt{height:8px;background:var(--ln);border-radius:9px;overflow:hidden;margin:6px 0 12px}.mt i{display:block;height:100%;background:linear-gradient(90deg,var(--cy),var(--pur))}
+.ins h3{margin-bottom:8px;font-size:1.05rem}
+.kp{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin-top:16px}
+.kp div{background:#0a1329;border:1px solid var(--ln);border-radius:14px;padding:14px}
+.kp b{display:block;font:700 1.3rem Sora,sans-serif;color:var(--wh)}.kp small{color:var(--mut)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:22px}@media(max-width:860px){.two{grid-template-columns:1fr}}
+.rm{border:0;background:#16264f;color:#f87171;border-radius:8px;padding:4px 10px;cursor:pointer;font-weight:600}
+.auth{display:grid;place-items:center;padding:40px 16px}
+.box{background:var(--panel);border:1px solid var(--ln);width:min(440px,100%);border-radius:22px;padding:32px}
+.tabs{display:flex;background:#0a1329;border-radius:12px;padding:4px;margin:18px 0}
+.tabs button{flex:1;border:0;background:none;padding:9px;border-radius:9px;font:600 .95rem 'DM Sans',sans-serif;color:var(--mut);cursor:pointer}
+.tabs button.on{background:var(--pur);color:#fff}
+.msg{padding:10px 12px;border-radius:10px;margin-bottom:12px;font-size:.9rem}.msg.e{background:#3b1219;color:#fca5a5}.msg.s{background:#0b3326;color:#6ee7b7}
+.er{color:#fca5a5;font-size:.82rem;min-height:1.2em}
+.pw{position:relative}.pw button{position:absolute;right:8px;top:7px;border:0;background:none;color:var(--cy);font-weight:600;cursor:pointer;padding:6px}.pw input{padding-right:64px}
+.row{display:flex;justify-content:space-between;align-items:center;margin:12px 0 16px;font-size:.9rem}.row a{color:var(--cy);font-weight:600}
+.ck{display:flex;gap:8px;align-items:center}
+.or{text-align:center;color:var(--mut);margin:16px 0;font-size:.85rem}
+.gb{width:100%;display:flex;gap:10px;justify-content:center;align-items:center;background:#0a1329;color:var(--wh);border:1px solid var(--ln);border-radius:10px;padding:11px;font:600 .95rem 'DM Sans',sans-serif;cursor:pointer}.gb b{color:#ea4335;font-family:Sora}
+footer{border-top:1px solid var(--ln);padding:28px 0;text-align:center;color:var(--mut);font-size:.88rem}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head>
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/13.5.0/firebase-app.js";
+import {getAuth,createUserWithEmailAndPassword,signInWithEmailAndPassword,signInWithPopup,GoogleAuthProvider,updateProfile,sendPasswordResetEmail,signOut} from "https://www.gstatic.com/firebasejs/13.5.0/firebase-auth.js";
+import {getFirestore,collection,addDoc,getDocs,deleteDoc,doc,query,orderBy,serverTimestamp} from "https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyC5ZTprMlBJwP6YARG_R_QByPmicdhQ0wY",
+  authDomain: "cartwise-a7e91.firebaseapp.com",
+  projectId: "cartwise-a7e91",
+  storageBucket: "cartwise-a7e91.firebasestorage.app",
+  messagingSenderId: "371621292398",
+  appId: "1:371621292398:web:223e22f2cca3653108b97f"
+};
+
+const app=initializeApp(firebaseConfig);
+const auth=getAuth(app),db=getFirestore(app);
+const me=async()=>{await auth.authStateReady();return auth.currentUser};
+
+window.FB={
+ register:async(n,e,p)=>{const c=await createUserWithEmailAndPassword(auth,e,p);await updateProfile(c.user,{displayName:n});return n},
+ login:async(e,p)=>{const c=await signInWithEmailAndPassword(auth,e,p);return c.user.displayName||e},
+ google:async()=>{const c=await signInWithPopup(auth,new GoogleAuthProvider());return c.user.displayName||c.user.email},
+ reset:e=>sendPasswordResetEmail(auth,e),
+ out:()=>signOut(auth),
+ save:async c=>{const u=await me();if(!u)throw 0;await addDoc(collection(db,'users',u.uid,'configs'),{...c,at:serverTimestamp()})},
+ list:async()=>{const u=await me();if(!u)return[];const s=await getDocs(query(collection(db,'users',u.uid,'configs'),orderBy('at','desc')));return s.docs.map(d=>({id:d.id,...d.data()}))},
+ del:async id=>{const u=await me();await deleteDoc(doc(db,'users',u.uid,'configs',id))}
+};
+</script>
+<body>
+<header><div class="w nv"><a class="logo" href="#home">Cart<i>Wise</i></a><button class="mb" id="mb" aria-label="Menu">☰</button><nav id="nav"></nav></div></header>
+
+<!-- HOME -->
+<div id="v-home" hidden>
+<section class="hero"><div class="w"><h1>Find the Best Deals on Your Favourite Gadgets.</h1><p>CartWise compares prices across Amazon, Flipkart, Croma and Reliance Digital, so you see the lowest price and delivery time in one place.</p>
+<form class="sb" id="hsf"><input id="hq" type="search" placeholder="Search phones, laptops, headphones…" aria-label="Search products"><button class="btn">Search</button></form></div></section>
+<section class="sec"><div class="w"><h2>Popular categories</h2><p class="sub">Jump straight to what you're shopping for.</p><div class="g s" id="hcat"></div></div></section>
+<section class="sec"><div class="w why"><h2>Why choose CartWise</h2><p class="sub">Shop smarter without opening ten tabs.</p><div class="g">
+<div class="card"><span>⚡</span><h3>Compare in seconds</h3><p>Four stores, one table. Prices and delivery side by side.</p></div>
+<div class="card"><span>💰</span><h3>Spot the best price</h3><p>The lowest price is always marked, so you never overpay.</p></div>
+<div class="card"><span>🧠</span><h3>Get a smart pick</h3><p>Tell us your budget and use, and we suggest the right gadget.</p></div>
+<div class="card"><span>🛠️</span><h3>Customize your gadget</h3><p>Pick storage, colour and warranty and see your total price.</p></div></div></div></section>
+</div>
+
+<!-- PRODUCTS -->
+<div id="v-products" hidden>
+
+<section class="hero"><div class="w"><h1>Products</h1><p>Pick a brand, see every model, then compare prices across four stores.</p>
+<form class="sb" id="sf"><input id="q" type="search" placeholder="Search brand or model, e.g. iPhone, MacBook…" aria-label="Search"><button class="btn">Search</button></form>
+<div class="chips" id="chips"></div></div></section>
+<section class="sec" style="padding-bottom:0"><div class="w"><h2 id="dt">Top deals</h2><p class="sub">Swipe to see the biggest discounts.</p><div class="dl" id="deals"></div></div></section>
+<section class="sec"><div class="w"><h2 id="bt">Shop by brand</h2><p class="sub">Click a brand to open its models.</p><div class="g" id="bg"></div></div></section>
+</div>
+
+<!-- MODELS -->
+<div id="v-models" hidden><div class="w"><button class="back" id="bk">← Back to brands</button>
+<div class="sec" style="padding-top:8px"><h2 id="mt"></h2><p class="sub" id="ms"></p><div class="g" id="mg"></div></div></div></div>
+
+<!-- AI RECOMMENDATION -->
+<div id="v-recommend" hidden>
+<section class="hero"><div class="w"><h1>Smart Shopping Starts with AI.</h1><p>Tell us what you need and your budget. Our rule-based engine scores every product on fit, rating, discount and price, then explains its top picks. It runs in your browser; no external AI service is used.</p></div></section>
+<div class="w"><form class="fm" id="nl" style="margin-bottom:18px"><label class="f" for="nlq">Describe what you need</label>
+<div class="sb" style="max-width:none"><input id="nlq" placeholder="e.g. 30k gaming phone with good camera"><button class="btn">Ask AI</button></div><div class="er" id="nlm"></div></form>
+<form class="fm" id="rf"><div class="fg2">
+<div><label class="f" for="rcat">Product category</label><select id="rcat" name="cat"><option>Any</option></select></div>
+<div><label class="f" for="bud">Budget</label><select id="bud" name="budget"><option value="10000">Up to ₹10,000</option><option value="30000" selected>Up to ₹30,000</option><option value="60000">Up to ₹60,000</option><option value="100000">Up to ₹1,00,000</option><option value="150000">Up to ₹1,50,000</option><option value="300000">Up to ₹3,00,000</option></select></div>
+<div><label class="f" for="brand">Brand preference</label><select id="brand" name="brand"><option>Any</option></select></div>
+<div><label class="f" for="pri">What matters most</label><select id="pri" name="pri"><option value="bal">Balanced value</option><option value="price">Lowest price</option><option value="rating">Best rating</option></select></div></div>
+<label class="f">Main usage</label><div class="uc">
+<label><input type="radio" name="use" value="gaming"><span>Gaming</span></label><label><input type="radio" name="use" value="education"><span>Education</span></label><label><input type="radio" name="use" value="office"><span>Office</span></label><label><input type="radio" name="use" value="photography"><span>Photography</span></label><label><input type="radio" name="use" value="entertainment" checked><span>Entertainment</span></label></div>
+<button class="btn lgb" style="margin-top:22px;max-width:260px">AI Recommend</button></form>
+<section class="sec"><div id="out" aria-live="polite"></div><div id="ins"></div></section></div>
+</div>
+
+<!-- CUSTOMIZE -->
+<div id="v-custom" hidden>
+<section class="hero"><div class="w"><h1>Customize</h1><p>Pick a product and choose your options. Add-on prices are sample data.</p></div></section>
+<div class="w pg" style="padding-top:8px"><div class="fm">
+<div class="fg2">
+<div><label class="f" for="cp">Product</label><select id="cp"></select></div>
+<div><label class="f" for="cStorage">Storage</label><select id="cStorage"></select></div>
+<div><label class="f" for="cColor">Colour</label><select id="cColor"></select></div>
+<div><label class="f" for="cWarranty">Warranty</label><select id="cWarranty"></select></div>
+</div>
+<div class="kp" id="cout"></div>
+<div class="tw" id="cst" style="margin-top:18px"></div>
+</div></div>
+</div>
+<!-- LOGIN -->
+<div id="v-login" hidden>
+<main class="auth"><div class="box"><h2 id="t">Welcome back</h2><p class="mut" id="st">Log in to save your favourite deals.</p>
+<div class="tabs"><button class="on" data-m="login" type="button">Login</button><button data-m="reg" type="button">Create account</button></div>
+<div id="msg" role="alert"></div>
+<form id="lf" novalidate>
+<div id="nmw" hidden><label class="f" for="nm">Full name</label><input id="nm" autocomplete="name"><div class="er" id="e-nm"></div></div>
+<label class="f" for="em" style="margin-top:0">Email address</label><input id="em" type="email" autocomplete="email"><div class="er" id="e-em"></div>
+<label class="f" for="pw">Password</label><div class="pw"><input id="pw" type="password" autocomplete="current-password"><button type="button" id="sh">Show</button></div><div class="er" id="e-pw"></div>
+<div id="cfw" hidden><label class="f" for="cf">Confirm password</label><input id="cf" type="password" autocomplete="new-password"><div class="er" id="e-cf"></div></div>
+<div class="row" id="rm"><label class="ck"><input type="checkbox" id="rem"> Remember me</label><a href="#" id="fp">Forgot password?</a></div>
+<button class="btn lgb" id="go">Login</button></form>
+<div class="or">or continue with</div><button class="gb" id="gg" type="button"><b>G</b> Continue with Google</button>
+</div>
+</main></div>
+
+<footer><div class="w">© 2026 CartWise. All prices and delivery times are sample data for demonstration.</div></footer>
+
+<script>
+const $=(s,r=document)=>r.querySelector(s),fmt=n=>'₹'+n.toLocaleString('en-IN'),enc=encodeURIComponent;
+const LS={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}},del:k=>{try{localStorage.removeItem(k)}catch(e){}}};
+const IC={Smartphones:'📱',Laptops:'💻',Tablets:'📋','Smart Watches':'⌚',Headphones:'🎧',Cameras:'📷'};
+const CATS=Object.keys(IC);
+
+/* ===== BRAND IMAGES (optional) =====
+   Put photos in an "images" folder next to this file, then add lines like:
+   'Apple|Smartphones':'images/apple-phones.jpg', */
+const IMG={
+// 'Apple|Smartphones':'images/apple-phones.jpg',
+// 'Dell|Laptops':'images/dell-laptops.jpg',
+};
+
+/* ===== PRODUCTS: [name, brand, category, price, original price, rating, features separated by |] ===== */
+const D=[
+['iPhone Duo','Apple','Smartphones',289900,299900,4.5,'Foldable design|A20 Pro chip|Outer and inner displays|256GB base storage'],
+['iPhone 18 Pro Max','Apple','Smartphones',174900,179900,4.8,'A20 Pro chip|6.9-inch LTPO+ display|Pro camera system|256GB base storage'],
+['iPhone 18 Pro','Apple','Smartphones',159900,164900,4.8,'A20 Pro chip|6.3-inch LTPO+ display|Pro camera system|256GB base storage'],
+['iPhone Air','Apple','Smartphones',144900,149900,4.4,'Ultra-thin design|A19 Pro chip|48MP camera|256GB base storage'],
+['iPhone 17 Pro Max','Apple','Smartphones',144900,149900,4.8,'A19 Pro chip|6.9-inch display|Triple camera|Up to 2TB storage'],
+['iPhone 17 Pro','Apple','Smartphones',129900,134900,4.7,'A19 Pro chip|6.3-inch ProMotion display|Triple camera|Up to 1TB storage'],
+['iPhone 17','Apple','Smartphones',94900,99900,4.6,'A19 chip|48MP dual camera|6.3-inch 120Hz display|256GB base storage'],
+['iPhone 17e','Apple','Smartphones',74900,79900,4.4,'Lower-priced current iPhone|256GB base storage|Everyday performance|Good battery life'],
+['iPhone 16','Apple','Smartphones',74900,89900,4.6,'A18 chip|48MP Fusion camera|All-day battery|Action button'],
+['Samsung Galaxy S26 Ultra','Samsung','Smartphones',124999,129999,4.7,'Snapdragon 8 Elite Gen 5 for Galaxy|Built-in Privacy Display|Galaxy AI|Android 16'],
+['Samsung Galaxy S26 Plus','Samsung','Smartphones',89999,94999,4.5,'Larger Plus display|Galaxy AI|Android 16|Flagship camera'],
+['Samsung Galaxy S26','Samsung','Smartphones',79999,87999,4.5,'Exynos 2600|6.3-inch 120Hz display|Galaxy AI|Android 16'],
+['Samsung Galaxy S24','Samsung','Smartphones',62999,79999,4.5,'Snapdragon 8 Gen 3|50MP triple camera|120Hz AMOLED|7 years of updates'],
+['OnePlus 15','OnePlus','Smartphones',69999,72999,4.6,'Snapdragon 8 Elite Gen 5|7300mAh battery|165Hz display|6.78-inch AMOLED'],
+['OnePlus 15R','OnePlus','Smartphones',54999,59999,4.4,'Snapdragon 8 Gen 5|Big battery|Android 16|Performance focused'],
+['OnePlus 13','OnePlus','Smartphones',69999,72999,4.6,'Snapdragon 8 Elite|6000mAh battery|100W charging|Hasselblad camera'],
+['Redmi Note 15 Pro+','Redmi','Smartphones',37999,39999,4.4,'8GB RAM + 256GB|HyperOS|Stereo speakers|Premium Note model'],
+['Redmi Note 15 Pro','Redmi','Smartphones',29999,31999,4.3,'Strong display|Stereo speakers|HyperOS|8GB RAM'],
+['Redmi Note 15 5G','Redmi','Smartphones',21999,22999,4.2,'Snapdragon 6 Gen 3|108MP camera|5520mAh battery|Value phone'],
+['Redmi Note 14 Pro','Redmi','Smartphones',24999,29999,4.3,'200MP camera|120Hz AMOLED|5110mAh battery|67W charging'],
+['MacBook Pro 14-inch (M5)','Apple','Laptops',229900,239900,4.8,'M5 chip|14-inch display|Up to 4TB SSD|Pro-level performance'],
+['MacBook Air 15-inch (M5)','Apple','Laptops',169900,179900,4.7,'M5 chip|15-inch Liquid Retina|16GB RAM base|512GB base storage'],
+['MacBook Air 13-inch (M5)','Apple','Laptops',124990,149900,4.7,'M5 chip|13.6-inch Liquid Retina|16GB RAM base|512GB base storage'],
+['MacBook Neo','Apple','Laptops',74900,79900,4.4,'Entry MacBook|Student-friendly|Lightweight design|All-day battery'],
+['Dell XPS 13','Dell','Laptops',79990,84990,4.5,'Compact premium design|Windows 11|Everyday productivity|Slim body'],
+['Dell 14S','Dell','Laptops',79990,89990,4.3,'Intel Core 5 320|Up to 21-hour battery|14-inch display|AI-ready PC'],
+['Dell Inspiron 15','Dell','Laptops',54990,66000,4.1,'Ryzen 5 processor|16GB RAM|512GB SSD|15.6-inch FHD'],
+['HP OmniBook 5 14','HP','Laptops',99999,109999,4.4,'Intel Core Ultra 5 320|16GB RAM|512GB SSD|OLED display'],
+['HP Pavilion Laptop','HP','Laptops',62990,74999,4.2,'Intel Core i5 13th Gen|16GB RAM|512GB SSD|14-inch FHD'],
+['Lenovo IdeaPad Slim 3i Gen 11','Lenovo','Laptops',104990,109990,4.3,'Intel Core Ultra 5 322|Upgradeable memory|Everyday productivity|Slim design'],
+['ASUS TUF Gaming F15','ASUS','Laptops',69990,89990,4.4,'RTX 4050 graphics|Core i5 H-series|144Hz display|16GB RAM'],
+['Acer Nitro Lite 16','Acer','Laptops',93990,99990,4.3,'RTX 4050 graphics|165Hz display|16-inch screen|Gaming and creation'],
+['iPad Air 11-inch (M4)','Apple','Tablets',84900,89900,4.7,'M4 chip|11-inch Liquid Retina|Apple Pencil support|USB-C'],
+['Apple iPad 10th Gen','Apple','Tablets',32900,39900,4.6,'10.9-inch Liquid Retina|A14 chip|12MP front camera|USB-C'],
+['Samsung Galaxy Tab S9 FE','Samsung','Tablets',29999,44999,4.3,'10.9-inch 90Hz display|S Pen included|IP68 rating|8000mAh battery'],
+['Apple Watch Ultra 4','Apple','Smart Watches',104900,109900,4.7,'Titanium case|Up to 50-hour battery|S11 chip|49mm display'],
+['Apple Watch Series 12','Apple','Smart Watches',54900,56900,4.6,'S11 chip|Ceramic Shield 2 glass|Readiness score|42mm and 46mm sizes'],
+['Apple Watch SE 3 (Cellular)','Apple','Smart Watches',32900,34900,4.4,'Cellular connectivity|Heart-rate tracking|Fitness tracking|Aluminium case'],
+['Apple Watch SE 3','Apple','Smart Watches',27900,29900,4.5,'Heart-rate tracking|Fitness tracking|5G capable|Aluminium case'],
+['Noise ColorFit Pro 5','Noise','Smart Watches',3999,8999,4.0,'1.85-inch AMOLED|Bluetooth calling|7-day battery|100+ sports modes'],
+['Sony WH-1000XM6','Sony','Headphones',39990,49999,4.7,'HD Noise Cancelling Processor QN3|12 microphones|LE Audio support|Foldable design'],
+['Sony WH-1000XM5','Sony','Headphones',24990,34990,4.7,'Top-tier noise cancelling|30-hour battery|Multipoint Bluetooth|Quick charge'],
+['boAt Rockerz Plus 550','boAt','Headphones',1999,3990,4.1,'Bluetooth 5.4|50mm drivers|Wireless and wired|Over-ear design'],
+['boAt Rockerz 480','boAt','Headphones',1499,3490,4.1,'Bluetooth 5.3|40mm drivers|Over-ear wireless|Lightweight build'],
+['boAt Rockerz 450','boAt','Headphones',1499,3990,4.1,'15-hour battery|40mm drivers|Bluetooth 5.0|Foldable design'],
+['Canon EOS R50','Canon','Cameras',64990,75995,4.6,'24.2MP APS-C sensor|4K video|Eye autofocus|Mirrorless body'],
+['GoPro HERO13 Black','GoPro','Cameras',36990,44990,4.5,'5.3K video|HyperSmooth stabilisation|Waterproof to 10m|Swappable lenses']
+];
+const useOf=p=>{const t=(p.name+' '+p.feat.join(' ')).toLowerCase(),u=[];
+if(['Smartphones','Laptops','Tablets'].includes(p.cat)&&/rtx|snapdragon 8|a20|a19 pro|165hz|144hz|elite|m5|m4/.test(t))u.push('gaming');
+if(p.cat=='Cameras'||/camera|\d+mp|hasselblad|lens|4k/.test(t))u.push('photography');
+if(['Laptops','Tablets'].includes(p.cat))u.push('office');
+if(p.cat=='Headphones'||(['Laptops','Tablets','Smartphones'].includes(p.cat)&&p.price<=60000))u.push('education');
+if(p.cat!='Cameras')u.push('entertainment');
+return u};
+const P=D.map((a,i)=>{const p={id:i+1,name:a[0],brand:a[1],cat:a[2],price:a[3],orig:a[4],rating:a[5],feat:a[6].split('|'),icon:IC[a[2]]};p.use=useOf(p);return p});
+const hue=s=>[...s].reduce((h,c)=>(h*31+c.charCodeAt(0))%360,7);
+const PL=[['Amazon','#f59e0b','https://www.amazon.in/s?k='],['Flipkart','#60a5fa','https://www.flipkart.com/search?q='],['Croma','#34d399','https://www.croma.com/searchB?q='],['Reliance Digital','#f87171','https://www.reliancedigital.in/search?q=']];
+const DL=['Free · tomorrow','Free · 2–3 days','₹99 · 2 days','Free · 3–5 days'];
+const off=p=>Math.round((1-p.price/p.orig)*100);
+const prices=p=>PL.map((s,i)=>{const k=(p.id+3*i)%4;return{n:s[0],c:s[1],u:s[2]+enc(p.name),d:DL[(p.id+i)%4],price:k?Math.round(p.price*(1+k*.015)/10)*10:p.price}});
+const key=(b,c)=>b+'|'+c;
+const pic=(b,c,ic)=>{
+return '<img src="https://placehold.co/600x400/241331/ffffff?text='+encodeURIComponent(b+' '+c)+'" alt="'+b+' '+c+'">';
+};
+const say=(id,t,c)=>{$(id).innerHTML=t?'<div class="msg '+c+'"></div>':'';if(t)$(id+' div').textContent=t};
+
+
+/* ---------- NAV ---------- */
+function renderNav(active){
+const u=LS.get('cw_user');
+const L=[['home','Home'],['products','Products'],['custom','Customize']];
+$('#nav').innerHTML=L.map(l=>'<a href="#'+l[0]+'" class="'+(l[0]==active?'on':'')+'">'+l[1]+'</a>').join('')+(u?'<a href="#" id="lo">Logout ('+u.replace(/</g,'&lt;')+')</a>':'<a href="#login" class="lg'+(active=='login'?' on':'')+'">Login</a>')}
+
+/* ---------- CARDS / MODEL ---------- */
+function modal(id){
+const p=P.find(x=>x.id==id),r=prices(p),m=Math.min(...r.map(x=>x.price));
+let d=$('#m');if(!d){d=document.createElement('dialog');d.id='m';document.body.append(d)}
+d.innerHTML='<button class="x" aria-label="Close">×</button><div class="mh"><div class="im" style="--h:'+hue(p.name)+'">'+p.icon+'</div><div><small class="mut">'+p.brand+' · '+p.cat+'</small><h2>'+p.name+'</h2><div class="pr"><b>'+fmt(p.price)+'</b><s>'+fmt(p.orig)+'</s><em>'+off(p)+'% off</em> <span class="rt">★ '+p.rating+'</span></div></div></div>'
++'<ul class="ft">'+p.feat.map(f=>'<li>'+f+'</li>').join('')+'</ul><h3>Price comparison</h3><div class="tw"><table><tr><th>Platform<th>Price<th>Delivery<th><th></tr>'
++r.map(x=>'<tr class="'+(x.price==m?'best':'')+'"><td><b style="color:'+x.c+'">●</b> '+x.n+'<td><b>'+fmt(x.price)+'</b><td>'+x.d+'<td>'+(x.price==m?'<span class="tag">Best price</span>':'')+'<td><a class="btn" target="_blank" rel="noopener" href="'+x.u+'">Visit Store</a></tr>').join('')
++'</table></div><p class="mut" style="font-size:.85rem">Sample prices and delivery times for demonstration. “Visit Store” opens a search on the store\'s site.</p>'
++'<h3 style="margin-top:18px">Similar products <span class="tag">ML</span></h3><p class="mut" style="font-size:.85rem">Found using TF-IDF and cosine similarity on features.</p><div class="g" style="margin-top:12px">'+ML.similar(p.id).map(modelCard).join('')+'</div>';d.showModal()}
+
+/* ---------- HOME ---------- */
+function renderHome(){
+$('#hcat').innerHTML=CATS.map(c=>'<a class="cat" href="#products?c='+enc(c)+'"><span>'+IC[c]+'</span>'+c+'</a>').join('')}
+/* ---------- PRODUCTS ---------- */
+let cur='All';
+function renderChips(){$('#chips').innerHTML=['All',...CATS].map(c=>'<button type="button" data-c="'+c+'" class="'+(c==cur?'on':'')+'">'+c+'</button>').join('')}
+function renderBrands(){
+const t=$('#q').value.toLowerCase().trim();
+const list=P.filter(p=>(cur=='All'||p.cat==cur)&&(!t||(p.name+' '+p.brand+' '+p.cat).toLowerCase().includes(t)));
+const gr={};list.forEach(p=>{const k=key(p.brand,p.cat);gr[k]=(gr[k]||0)+1});
+const ks=Object.keys(gr).sort((a,b)=>CATS.indexOf(a.split('|')[1])-CATS.indexOf(b.split('|')[1])||a.localeCompare(b));
+$('#bt').textContent=cur=='All'?'Shop by brand':cur+' brands';
+$('#bg').innerHTML=ks.length?ks.map(k=>{const [b,c]=k.split('|');
+return '<button class="bc" data-b="'+b+'" data-k="'+c+'"><div class="im" style="--h:'+hue(k)+'">'+pic(b,c,IC[c])+'</div><div class="bi"><h3>'+b+'</h3><small>'+c+'</small><em>'+gr[k]+' model'+(gr[k]==1?'':'s')+'</em></div></button>'}).join(''):'<div class="empty">No brands match your search. Try another word or choose All.</div>'}
+function showModels(b,c){
+const l=P.filter(p=>p.brand==b&&p.cat==c);
+$('#mt').textContent=b+' '+c;
+$('#ms').textContent=l.length+' model'+(l.length==1?'':'s')+', newest first. Click View to compare prices across all four stores.';
+$('#mg').innerHTML=l.length?l.map(modelCard).join(''):'<div class="empty">No models found for this brand.</div>'}
+
+/* ---------- AI RECOMMENDATION ---------- */
+CATS.forEach(c=>$('#rcat').add(new Option(c)));
+[...new Set(P.map(p=>p.brand))].sort().forEach(b=>$('#brand').add(new Option(b)));
+$('#rf').onsubmit=e=>{e.preventDefault();const v=Object.fromEntries(new FormData(e.target)),B=+v.budget;
+const r=P.filter(p=>(v.cat=='Any'||p.cat==v.cat)&&p.price<=B*1.1).map(p=>{let s=p.price<=B?30:5,why=[];
+if(p.use.includes(v.use)){s+=30;why.push('Suited to '+v.use+': '+p.feat[0]+'.')}
+s+=p.rating*6;if(p.rating>=4.5)why.push('Rated '+p.rating+'/5, one of the best in '+p.cat+'.');
+if(v.brand==p.brand){s+=20;why.push('Matches your '+p.brand+' preference.')}
+if(v.pri=='price')s+=(1-p.price/B)*20;else{s+=Math.min(p.price/B,1)*10;if(v.pri=='rating')s+=p.rating*5;else s+=off(p)/2}
+if(off(p)>=20)why.push('Currently '+off(p)+'% below list price.');
+if(!why.length)why.push('A solid all-round option within your budget.');
+return{p,s,why}}).sort((a,b)=>b.s-a.s).slice(0,3);
+const o=$('#out'),n=$('#ins');
+if(!r.length){o.innerHTML='<div class="empty">No products fit this category and budget. Raise your budget or set the category to Any.</div>';n.innerHTML='';return}
+o.innerHTML='<h2>Your top picks</h2><p class="sub">Ranked by how well each product matches your answers.</p>'+r.map((x,i)=>{const p=x.p,u=Math.round(p.price/B*100);
+return '<article class="rc"><div class="im" style="--h:'+hue(p.name)+'">'+p.icon+'</div><div>'+(i?'':'<span class="badge">Best match</span> ')+'<small class="mut">'+p.brand+'</small><h3>'+p.name+'</h3><div class="pr"><b>'+fmt(p.price)+'</b><s>'+fmt(p.orig)+'</s><em>'+off(p)+'% off</em> <span class="rt">★ '+p.rating+'</span></div>'
++'<div class="pills" style="margin-top:10px">'+p.feat.map(f=>'<span>'+f+'</span>').join('')+'</div>'
++'<div class="why2"><b>Why we recommend this</b><ul>'+x.why.map(w=>'<li>'+w+'</li>').join('')+'</ul></div>'
++'<small><b>Budget match:</b> '+(p.price<=B?'Within budget, uses '+u+'% of '+fmt(B)+' (you keep '+fmt(B-p.price)+')':(u-100)+'% over your budget, but close')+'</small><div class="mt"><i style="width:'+Math.min(u,100)+'%"></i></div>'
++'<button class="btn" data-p="'+p.id+'">View</button></div></article>'}).join('');
+const t=r[0].p,b=r[1]&&r[1].p;
+n.innerHTML='<h2>Smart Buying Insights</h2><p class="sub">Why '+t.name+' suits what you asked for.</p><div class="g">'
++'<div class="ins"><h3>Fit for '+v.use+'</h3><p>'+(t.use.includes(v.use)?t.name+' is a good fit for '+v.use+', with '+t.feat[0]+' and '+t.feat[1]+'.':t.name+' is not a specialist for '+v.use+', but it scored best on rating, price and budget fit in your category.')+'</p></div>'
++'<div class="ins"><h3>Value check</h3><p>At '+fmt(t.price)+', it is '+fmt(t.orig-t.price)+' below list price. Compare stores before buying, since the same item can differ by a few percent.</p></div>'
++'<div class="ins"><h3>Worth considering</h3><p>'+(b?'The runner-up, '+b.name+', costs '+fmt(b.price)+(b.price<t.price?', which is '+fmt(t.price-b.price)+' less.':', which is '+fmt(b.price-t.price)+' more.')+' Pick it if '+(b.price<t.price?'saving money':'extra performance')+' matters more.':'No close alternatives fit your filters. Widen your budget or category to see more options.')+'</p></div></div>';
+o.scrollIntoView({behavior:'smooth'})};
+
+/* ----------  NLP: understand a typed request ---------- */
+function parseQuery(t){
+ t=t.toLowerCase();const o={};
+ let m=t.match(/(\d+(?:\.\d+)?)\s*(k|lakh|lac)\b/);
+ if(m)o.budget=Math.round(+m[1]*(m[2]=='k'?1e3:1e5));
+ else if(m=t.match(/(?:under|below|within|upto|up to|budget|rs\.?|₹)\s*(\d{4,7})/)||t.match(/\b(\d{4,7})\b/))o.budget=+m[1];
+ const C={Smartphones:/phone|mobile|smartphone/,Laptops:/laptop|macbook|notebook/,Tablets:/tablet|ipad/,'Smart Watches':/watch|band/,Headphones:/headphone|earphone|headset|earbud/,Cameras:/camera|gopro|dslr/};
+ for(const c in C)if(C[c].test(t))o.cat=c;
+ o.brand=[...new Set(P.map(p=>p.brand))].find(b=>t.includes(b.toLowerCase()));
+ const U={gaming:/gam(e|ing)/,education:/study|student|college|education|school/,office:/office|work|business/,photography:/photo|camera|vlog|video/,entertainment:/movie|netflix|entertain|music/};
+ for(const u in U)if(U[u].test(t)){o.use=u;break}
+ if(/cheap|lowest|budget|affordable/.test(t))o.pri='price';
+ if(/best rated|top rated|best rating/.test(t))o.pri='rating';
+ return o}
+$('#nl').onsubmit=e=>{e.preventDefault();
+ const o=parseQuery($('#nlq').value),f=$('#rf'),k=[];
+ if(o.cat){f.cat.value=o.cat;k.push(o.cat)}
+ if(o.brand){f.brand.value=o.brand;k.push(o.brand)}
+ if(o.budget){const b=$('#bud');let op=[...b.options].find(x=>+x.value==o.budget);
+  if(!op){op=new Option('Up to '+fmt(o.budget),o.budget);b.add(op)}b.value=o.budget;k.push('under '+fmt(o.budget))}
+ if(o.use){f.use.value=o.use;k.push(o.use)}
+ if(o.pri){f.pri.value=o.pri}
+ $('#nlm').textContent=k.length?'Understood: '+k.join(' · '):'Could not understand. Try: "40k gaming laptop".';
+ if(k.length)f.requestSubmit()};
+const OPT={
+ Storage:[['Base',0],['+256GB',8000],['+512GB',16000],['+1TB',30000]],
+ Color:[['Black',0],['Silver',0],['Blue',1000]],
+ Warranty:[['1 year',0],['2 years',4000],['3 years',8000]]
+};
+function drawCustom(){
+ const i=+$('#cp').value,d=D[i],p=P[i];
+ const extra=Object.keys(OPT).reduce((s,k)=>s+OPT[k][+$('#c'+k).value][1],0);
+ $('#cout').innerHTML='<div><b>'+fmt(d[3])+'</b><small>Base price</small></div><div><b>'+fmt(extra)+'</b><small>Add-ons</small></div><div><b>'+fmt(d[3]+extra)+'</b><small>Your total</small></div>';
+ const r=prices(p).map(x=>({...x,t:x.price+extra})),m=Math.min(...r.map(x=>x.t));
+ $('#cst').innerHTML='<h3 style="margin-bottom:6px">Lowest price for your selection</h3><table><tr><th>Store</th><th>Total</th><th>Delivery</th><th></th><th></th></tr>'
+ +r.map(x=>'<tr class="'+(x.t==m?'best':'')+'"><td><b style="color:'+x.c+'">●</b> '+x.n+'</td><td><b>'+fmt(x.t)+'</b></td><td>'+x.d+'</td><td>'+(x.t==m?'<span class="tag">Lowest price</span>':'')+'</td><td><a class="btn" target="_blank" rel="noopener" href="'+x.u+'">Visit Store</a></td></tr>').join('')
+ +'</table><p class="mut" style="font-size:.85rem;margin-top:8px">Sample prices. Add-ons are assumed to cost the same at every store.</p>';
+}
+function initCustom(){
+ $('#cp').innerHTML=D.map((d,i)=>'<option value="'+i+'">'+d[0]+'</option>').join('');
+ for(const k in OPT)$('#c'+k).innerHTML=OPT[k].map((o,i)=>'<option value="'+i+'">'+o[0]+(o[1]?' (+'+fmt(o[1])+')':'')+'</option>').join('');
+ ['cp','cStorage','cColor','cWarranty'].forEach(id=>$('#'+id).onchange=drawCustom);
+ drawCustom();
+}
+initCustom();
+/* ===== ML: TF-IDF + cosine similarity ===== */
+const ML=(()=>{
+ const tok=s=>s.toLowerCase().replace(/[^a-z0-9+. ]/g,' ').split(/\s+/).filter(w=>w.length>1);
+ const docs=P.map(p=>tok([p.cat,p.cat,p.brand,p.name,...p.feat].join(' ')));
+ const df={};docs.forEach(d=>new Set(d).forEach(w=>df[w]=(df[w]||0)+1));
+ const N=docs.length,idf=w=>Math.log((N+1)/((df[w]||0)+1))+1;
+ const vec=d=>{const tf={};d.forEach(w=>tf[w]=(tf[w]||0)+1);const v={};let n=0;
+  for(const w in tf){v[w]=tf[w]*idf(w);n+=v[w]**2}n=Math.sqrt(n)||1;for(const w in v)v[w]/=n;return v};
+ const V=docs.map(vec);
+ const cos=(a,b)=>{let s=0;for(const w in a)if(b[w])s+=a[w]*b[w];return s};
+ return{similar:(id,k=3)=>{const i=P.findIndex(p=>p.id==id);
+  return V.map((v,j)=>({p:P[j],s:j==i?-1:cos(V[i],v)})).sort((a,b)=>b.s-a.s).slice(0,k).map(x=>x.p)}}
+})();
+
+/* ---------- LOGIN ---------- */
+(()=>{
+let mode='login';const U=()=>{try{return JSON.parse(LS.get('cw_users')||'{}')}catch(e){return {}}},re=/^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const put=(t,c)=>say('#msg',t,c),err=(k,t)=>$('#e-'+k).textContent=t||'';
+$('#em').value=LS.get('cw_rem')||'';$('#rem').checked=!!$('#em').value;
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{mode=b.dataset.m;const r=mode=='reg';document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x==b));$('#nmw').hidden=$('#cfw').hidden=!r;$('#rm').hidden=r;$('#go').textContent=r?'Create account':'Login';$('#t').textContent=r?'Join CartWise':'Welcome back';$('#pw').autocomplete=r?'new-password':'current-password';put('');['nm','em','pw','cf'].forEach(k=>err(k))});
+$('#sh').onclick=()=>{const p=$('#pw'),s=p.type=='password';p.type=s?'text':'password';$('#sh').textContent=s?'Hide':'Show'};
+$('#gg').onclick=async()=>{try{LS.set('cw_user',await FB.google());put('Login successful. Taking you to the homepage…','s');setTimeout(()=>{location.hash='#home';renderNav('home')},900)}catch(x){put('Google sign-in failed: '+(x.code||x.message),'e')}};
+$('#fp').onclick=async e=>{e.preventDefault();const m=$('#em').value.trim().toLowerCase();if(!re.test(m))return err('em','Enter your email first.');try{await FB.reset(m);put('Password reset email sent.','s')}catch(x){put('Could not send: '+(x.code||x.message),'e')}};$('#lf').onsubmit=async e=>{e.preventDefault();put('');const n=$('#nm').value.trim(),m=$('#em').value.trim().toLowerCase(),p=$('#pw').value,r=mode=='reg';let ok=true;
+const chk=(k,bad,t)=>{err(k,bad?t:'');if(bad)ok=false};
+if(r)chk('nm',n.length<2,'Enter your full name.');
+chk('em',!re.test(m),'Enter a valid email, like name@example.com.');
+chk('pw',r?!(p.length>=8&&/\d/.test(p)&&/[a-zA-Z]/.test(p)):!p,r?'Use 8+ characters with letters and a number.':'Enter your password.');
+if(r)chk('cf',$('#cf').value!==p,'Passwords do not match.');
+if(!ok)return;
+try{
+ if(r){await FB.register(n,m,p);LS.set('cw_user',n)}
+ else{LS.set('cw_user',await FB.login(m,p))}
+}catch(err){console.error(err);return put(err.code==='auth/email-already-in-use'?'An account with this email already exists. Try logging in.':(r?'Could not create account: ':'Login failed: ')+(err.code||err.message),'e')}put('Login successful. Taking you to the homepage…','s');setTimeout(()=>{location.hash='#home';renderNav('home')},900)};
+})();
+
+/* ---------- EVENTS ---------- */
+document.addEventListener('click',e=>{
+if(e.target.closest('#mb')){$('#nav').classList.toggle('open');return}
+if(e.target.closest('#lo')){e.preventDefault();LS.del('cw_user');FB.out();renderNav('home');location.hash='#home';return}
+const ch=e.target.closest('#chips button');if(ch){location.hash=ch.dataset.c=='All'?'#products':'#products?c='+enc(ch.dataset.c);return}
+const bc=e.target.closest('.bc');if(bc){location.hash='#models?b='+enc(bc.dataset.b)+'&c='+enc(bc.dataset.k);return}
+const cp=e.target.closest('[data-p]');if(cp){modal(cp.dataset.p);return}
+const d=$('#m');if(d&&d.open){const r=d.getBoundingClientRect(),out=e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom;if(e.target.closest('.x')||(e.target==d&&out))d.close()}});
+$('#hsf').onsubmit=e=>{e.preventDefault();location.hash='#products?q='+enc($('#hq').value.trim())};
+$('#sf').onsubmit=e=>{e.preventDefault();renderBrands()};
+$('#q').addEventListener('input',renderBrands);
+$('#bk').onclick=()=>{history.length>1?history.back():location.hash='#products'};
+
+/* ---------- ROUTER ---------- */
+const V=['home','products','models','custom','login'];
+const T={home:'Home',products:'Products',models:'Models',recommend:'AI Recommendation',custom:'Customize',login:'Login'};
+function route(){
+const [n0,qs]=location.hash.slice(1).split('?'),u=new URLSearchParams(qs||'');
+let n=V.includes(n0)?n0:'login';
+if(!LS.get('cw_user'))                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             
+n='login';
+V.forEach(x=>$('#v-'+x).hidden=x!=n);
+if(n=='products'){cur=CATS.includes(u.get('c'))?u.get('c'):'All';$('#q').value=u.get('q')||'';renderChips();renderBrands()}
+if(n=='home')renderHome();
+if(n=='models'){showModels(u.get('b'),u.get('c'))}
+document.title=(n=='models'?u.get('b')+' '+u.get('c'):T[n])+' – CartWise';
+renderNav(n=='models'?'products':n);$('#nav').classList.remove('open');scrollTo(0,0)}
+addEventListener('hashchange',route); route();
+</script>
+<style>
+#v-custom{--pk:#f472b6;position:relative;overflow:hidden;background:linear-gradient(135deg,#1a0a1f,#3b0f3a 50%,#1a0a1f);background-size:200% 200%;animation:czbg 12s ease infinite}
+#v-custom::before,#v-custom::after{content:"";position:absolute;width:460px;height:460px;border-radius:50%;pointer-events:none}
+#v-custom::before{left:-140px;top:-120px;background:radial-gradient(circle,rgba(244,114,182,.4),transparent 65%);animation:czfl 8s ease-in-out infinite alternate}
+#v-custom::after{right:-160px;bottom:-140px;background:radial-gradient(circle,rgba(168,85,247,.42),transparent 65%);animation:czfl 10s ease-in-out infinite alternate-reverse}
+#v-custom>*{position:relative;z-index:1}
+@keyframes czbg{0%,100%{background-position:0 50%}50%{background-position:100% 50%}}
+@keyframes czfl{to{transform:translate(50px,40px)}}
+@keyframes czfy{50%{transform:translateY(-10px)}}
+#v-custom :focus-visible{outline-color:var(--pk)}
+#v-custom .hero h1{background:linear-gradient(90deg,#f9a8d4,#f472b6,#c084fc);-webkit-background-clip:text;background-clip:text;color:transparent}
+.cz-stage{display:flex;justify-content:center;padding:4px 0 26px}
+.cz-ph{--c:#ec4899;width:104px;height:200px;border-radius:28px;border:3px solid rgba(255,255,255,.3);position:relative;background:linear-gradient(160deg,var(--c),rgba(255,255,255,.35));box-shadow:0 0 50px var(--c);animation:czfy 4s ease-in-out infinite;transition:background .4s,box-shadow .4s}
+.cz-ph::before{content:"";position:absolute;top:12px;left:12px;width:38px;height:38px;border-radius:11px;background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.25)}
+#v-custom .fm{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(14px);box-shadow:0 20px 60px rgba(0,0,0,.4)}
+#v-custom label.f{color:var(--pk)}
+#v-custom select{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.18);border-radius:12px;height:46px;transition:.2s}
+#v-custom select:hover,#v-custom select:focus{border-color:var(--pk);box-shadow:0 0 0 3px rgba(244,114,182,.25)}
+#v-custom .kp div{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.16);border-radius:16px;transition:transform .25s,box-shadow .25s}
+#v-custom .kp div:hover{transform:translateY(-4px);box-shadow:0 12px 30px rgba(244,114,182,.35)}
+#v-custom .kp div:last-child{border-color:var(--pk);background:linear-gradient(135deg,rgba(244,114,182,.24),rgba(168,85,247,.3))}
+#v-custom .kp div:last-child b{font-size:1.6rem}
+#v-custom .kp small{color:#fbcfe8}
+@media(prefers-reduced-motion:reduce){#v-custom,#v-custom::before,#v-custom::after,.cz-ph{animation:none!important}}
+/* ===== FLOATING GADGETS ===== */
+#v-home>.gd,#v-custom>.gd,#v-recommend>.gd{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.gd span{position:absolute;opacity:.22;filter:drop-shadow(0 0 14px rgba(244,114,182,.75));animation:gdf 8s ease-in-out infinite;user-select:none}
+@keyframes gdf{0%,100%{transform:translateY(0) rotate(var(--r))}50%{transform:translateY(-24px) rotate(calc(var(--r) + 10deg))}}
+@media(max-width:700px){.gd span{opacity:.14;font-size:38px!important}}
+
+/* ===== AI RECOMMENDATION (purple + pink) ===== */
+#v-recommend{--vi:#c4b5fd;position:relative;overflow:hidden;background:linear-gradient(135deg,#12082b,#2a0f4d 50%,#12082b);background-size:200% 200%;animation:czbg 12s ease infinite}
+#v-recommend::before,#v-recommend::after{content:"";position:absolute;width:480px;height:480px;border-radius:50%;pointer-events:none}
+#v-recommend::before{right:-160px;top:-120px;background:radial-gradient(circle,rgba(168,85,247,.45),transparent 65%);animation:czfl 9s ease-in-out infinite alternate}
+#v-recommend::after{left:-160px;bottom:-140px;background:radial-gradient(circle,rgba(244,114,182,.38),transparent 65%);animation:czfl 11s ease-in-out infinite alternate-reverse}
+#v-recommend>*{position:relative;z-index:1}
+#v-recommend :focus-visible{outline-color:#f472b6}
+#v-recommend .hero h1{background:linear-gradient(90deg,#c4b5fd,#f472b6,#f9a8d4);-webkit-background-clip:text;background-clip:text;color:transparent}
+#v-recommend .fm,#v-recommend .rc,#v-recommend .ins{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(14px);box-shadow:0 20px 60px rgba(0,0,0,.35)}
+#v-recommend label.f{color:var(--vi)}
+#v-recommend select{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.18);border-radius:12px;height:46px;transition:.2s}
+#v-recommend select:hover,#v-recommend select:focus{border-color:#f472b6;box-shadow:0 0 0 3px rgba(244,114,182,.25)}
+#v-recommend .uc span{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.18);transition:.2s}
+#v-recommend .uc span:hover{border-color:#f472b6;transform:translateY(-2px)}
+#v-recommend .uc input:checked+span{background:linear-gradient(90deg,#a855f7,#ec4899);border-color:transparent;box-shadow:0 4px 16px rgba(168,85,247,.5)}
+#v-recommend .btn{background:linear-gradient(90deg,#a855f7,#ec4899);box-shadow:0 8px 24px rgba(168,85,247,.45)}
+#v-recommend .btn:hover{background:linear-gradient(90deg,#9333ea,#db2777);transform:translateY(-2px)}
+#v-recommend .rc{transition:transform .25s,box-shadow .25s}
+#v-recommend .rc:hover{transform:translateY(-4px);box-shadow:0 14px 34px rgba(244,114,182,.3)}
+#v-recommend .badge{background:linear-gradient(90deg,#a855f7,#ec4899)}
+#v-recommend .why2{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12)}
+#v-recommend .mt{background:rgba(255,255,255,.12)}
+#v-recommend .mt i{background:linear-gradient(90deg,#f472b6,#a855f7)}
+#v-recommend .kp div{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.16)}
+@media(prefers-reduced-motion:reduce){#v-recommend,#v-recommend::before,#v-recommend::after{animation:none!important}}
+/* ===== HOME (pink + blue) ===== */
+#v-home{position:relative;overflow:hidden;background:linear-gradient(160deg,#0a1030,#16206b 45%,#3a0f4a 75%,#0a1030);background-size:200% 200%;animation:czbg 14s ease infinite}
+#v-home::before,#v-home::after{content:"";position:absolute;width:560px;height:560px;border-radius:50%;pointer-events:none}
+#v-home::before{left:-180px;top:-140px;background:radial-gradient(circle,rgba(244,114,182,.42),transparent 65%);animation:czfl 9s ease-in-out infinite alternate}
+#v-home::after{right:-200px;top:320px;background:radial-gradient(circle,rgba(59,130,246,.52),transparent 65%);animation:czfl 12s ease-in-out infinite alternate-reverse}
+#v-home>*{position:relative;z-index:1}
+#v-home :focus-visible{outline-color:#f472b6}
+#v-home .hero{padding:80px 0 40px}
+#v-home .hero h1{background:linear-gradient(90deg,#93c5fd,#f472b6,#f9a8d4);-webkit-background-clip:text;background-clip:text;color:transparent}
+#v-home .hero p{color:#dbeafe}
+#v-home .sb{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(14px);box-shadow:0 12px 40px rgba(59,130,246,.35);transition:.25s}
+#v-home .sb:focus-within{border-color:#f472b6;box-shadow:0 0 0 4px rgba(244,114,182,.25),0 12px 40px rgba(59,130,246,.45)}
+#v-home .btn{background:linear-gradient(90deg,#3b82f6,#ec4899);box-shadow:0 6px 20px rgba(59,130,246,.45)}
+#v-home .btn:hover{background:linear-gradient(90deg,#2563eb,#db2777);transform:translateY(-2px)}
+#v-home .sec h2{display:inline-block;background:linear-gradient(90deg,#fff,#f9a8d4);-webkit-background-clip:text;background-clip:text;color:transparent}
+#v-home .sec h2::after{content:"";display:block;width:56px;height:4px;border-radius:4px;margin-top:6px;background:linear-gradient(90deg,#3b82f6,#ec4899)}
+#v-home .sub{color:#bfdbfe}
+#v-home .cat,#v-home .mc,#v-home .bc,#v-home .why .card{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(12px);box-shadow:0 10px 30px rgba(0,0,0,.25);transition:transform .25s,box-shadow .25s,border-color .25s}
+#v-home .cat:hover,#v-home .mc:hover,#v-home .bc:hover,#v-home .why .card:hover{border-color:#f472b6;transform:translateY(-6px);box-shadow:0 16px 38px rgba(244,114,182,.35)}
+#v-home .cat span,#v-home .why span{filter:drop-shadow(0 0 12px rgba(244,114,182,.6))}
+#v-home .pr em{color:#f9a8d4}
+#v-home .pills span{background:rgba(59,130,246,.22);color:#dbeafe}
+@media(prefers-reduced-motion:reduce){#v-home,#v-home::before,#v-home::after{animation:none!important}}
+/* ===== PRODUCTS + MODELS (pink + blue) ===== */
+#v-products,#v-models{position:relative;overflow:hidden;background:linear-gradient(160deg,#0a1030,#16206b 45%,#3a0f4a 75%,#0a1030);background-size:200% 200%;animation:czbg 14s ease infinite}
+#v-products::before,#v-models::before,#v-products::after,#v-models::after{content:"";position:absolute;width:520px;height:520px;border-radius:50%;pointer-events:none}
+#v-products::before,#v-models::before{left:-170px;top:-130px;background:radial-gradient(circle,rgba(244,114,182,.42),transparent 65%);animation:czfl 9s ease-in-out infinite alternate}
+#v-products::after,#v-models::after{right:-190px;top:300px;background:radial-gradient(circle,rgba(59,130,246,.5),transparent 65%);animation:czfl 12s ease-in-out infinite alternate-reverse}
+#v-products>*,#v-models>*{position:relative;z-index:1}
+#v-products :focus-visible,#v-models :focus-visible{outline-color:#f472b6}
+#v-products .hero{padding:72px 0 30px}
+#v-products .hero h1{background:linear-gradient(90deg,#93c5fd,#f472b6,#f9a8d4);-webkit-background-clip:text;background-clip:text;color:transparent}
+#v-products .hero p{color:#dbeafe}
+#v-products .sb{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(14px);box-shadow:0 12px 40px rgba(59,130,246,.35);transition:.25s}
+#v-products .sb:focus-within{border-color:#f472b6;box-shadow:0 0 0 4px rgba(244,114,182,.25),0 12px 40px rgba(59,130,246,.45)}
+#v-products .btn,#v-models .btn{background:linear-gradient(90deg,#3b82f6,#ec4899);box-shadow:0 6px 20px rgba(59,130,246,.45)}
+#v-products .btn:hover,#v-models .btn:hover{background:linear-gradient(90deg,#2563eb,#db2777);transform:translateY(-2px)}
+#v-products .chips button{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.2);color:#e0e7ff;backdrop-filter:blur(8px)}
+#v-products .chips button:hover{border-color:#f472b6;transform:translateY(-2px)}
+#v-products .chips button.on{background:linear-gradient(90deg,#3b82f6,#ec4899);border-color:transparent;color:#fff;box-shadow:0 6px 18px rgba(59,130,246,.45)}
+#v-products .sec h2,#v-models .sec h2{display:inline-block;background:linear-gradient(90deg,#fff,#f9a8d4);-webkit-background-clip:text;background-clip:text;color:transparent}
+#v-products .sec h2::after,#v-models .sec h2::after{content:"";display:block;width:56px;height:4px;border-radius:4px;margin-top:6px;background:linear-gradient(90deg,#3b82f6,#ec4899)}
+#v-products .sub,#v-models .sub{color:#bfdbfe}
+#v-products .bc,#v-models .bc,#v-models .mc{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(12px);box-shadow:0 10px 30px rgba(0,0,0,.28);transition:transform .25s,box-shadow .25s,border-color .25s}
+#v-products .bc:hover,#v-products .bc:focus-visible,#v-models .bc:hover,#v-models .mc:hover{border-color:#f472b6;transform:translateY(-6px);box-shadow:0 16px 38px rgba(244,114,182,.38)}
+#v-products .bc .im,#v-models .mc .im{transition:transform .4s}
+#v-products .bc:hover .im,#v-models .mc:hover .im{transform:scale(1.07)}
+#v-models .back{color:#f9a8d4}
+#v-models .pr b{background:linear-gradient(90deg,#f1eeee,#f9a8d4);-webkit-background-clip:text;background-clip:text;color:transparent}
+#v-models .pr em{background:rgba(244,114,182,.2);color:#f9a8d4;padding:2px 9px;border-radius:99px}
+#v-models .pills span{background:rgba(59,130,246,.22);color:#dbeafe}
+#v-products .empty,#v-models .empty{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14)}
+@media(prefers-reduced-motion:reduce){#v-products,#v-models,#v-products::before,#v-products::after,#v-models::before,#v-models::after{animation:none!important}}
+/* ===== PRODUCTS + MODELS: Customize-style background ===== */
+#v-products,#v-models{--pk:#f472b6;background:linear-gradient(135deg,#1a0a1f,#3b0f3a 50%,#1a0a1f);background-size:200% 200%;animation:czbg 12s ease infinite}
+#v-products::before,#v-models::before{left:-140px;top:-120px;background:radial-gradient(circle,rgba(244,114,182,.4),transparent 65%)}
+#v-products::after,#v-models::after{left:auto;top:auto;right:-160px;bottom:-140px;background:radial-gradient(circle,rgba(168,85,247,.42),transparent 65%)}
+#v-products .hero h1{background:linear-gradient(90deg,#f9a8d4,#f472b6,#c084fc);-webkit-background-clip:text;background-clip:text;color:transparent}
+#v-products .hero p,#v-products .sub,#v-models .sub{color:#fbcfe8}
+#v-products .btn,#v-models .btn{background:linear-gradient(90deg,#ec4899,#a855f7);box-shadow:0 6px 20px rgba(236,72,153,.45)}
+#v-products .btn:hover,#v-models .btn:hover{background:linear-gradient(90deg,#db2777,#9333ea)}
+#v-products .sb{box-shadow:0 12px 40px rgba(168,85,247,.35)}
+#v-products .sb:focus-within{box-shadow:0 0 0 4px rgba(244,114,182,.25),0 12px 40px rgba(168,85,247,.45)}
+#v-products .chips button.on{background:linear-gradient(90deg,#ec4899,#a855f7);box-shadow:0 6px 18px rgba(236,72,153,.45)}
+#v-products .sec h2::after,#v-models .sec h2::after{background:linear-gradient(90deg,#f472b6,#a855f7)}
+#v-products .pills span,#v-models .pills span{background:rgba(244,114,182,.18);color:#fbcfe8}
+#v-products .bi small{color:#f9a8d4}
+#v-products>.gd,#v-models>.gd{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+</style>
+<script>
+(()=>{const fm=document.querySelector('#v-custom .fm'),sel=document.getElementById('cColor');if(!fm||!sel)return;
+fm.insertAdjacentHTML('beforebegin','<div class="cz-stage"><div class="cz-ph" id="czPh" aria-hidden="true"></div></div>');
+const ph=document.getElementById('czPh');
+const M={black:'#1f2937',silver:'#cbd5e1',white:'#e5e7eb',blue:'#3b82f6',gold:'#f5c26b',red:'#ef4444',green:'#22c55e',purple:'#8b5cf6',pink:'#ec4899',titanium:'#94a3b8',graphite:'#475569'};
+const paint=()=>{
+  const t=(sel.selectedOptions[0]?.textContent||'').toLowerCase();const k=Object.keys(M).find(x=>t.includes(x));ph.style.setProperty('--c',M[k]||'#f472b6')};
+sel.addEventListener('change',paint);
+document.getElementById('cp').addEventListener('change',()=>setTimeout(paint,0));
+new MutationObserver(paint).observe(sel,{childList:true});paint();
+})();
+</script>
+<script>
+(()=>{
+const G=[['📱',6,6,64,7,0,-12],['💻',88,12,72,9,1,10],['⌚',12,28,52,8,2,8],['🎧',82,36,60,10,.5,-10],['📷',8,52,56,9,1.5,12],['🔌',90,60,48,7,2.5,-8],['🖥️',14,76,64,11,0,6],['📱',84,82,56,8,1,14],['⚡',48,92,44,6,.8,0]];
+['v-home','v-custom','v-recommend'].forEach(id=>{
+ const v=document.getElementById(id);if(!v)return;
+ const l=document.createElement('div');l.className='gd';l.setAttribute('aria-hidden','true');
+ l.innerHTML=G.map(g=>`<span style="left:${g[1]}%;top:${g[2]}%;font-size:${g[3]}px;--r:${g[6]}deg;animation-duration:${g[4]}s;animation-delay:${g[5]}s">${g[0]}</span>`).join('');
+ v.prepend(l);
+});
+})();
+</script>
+<style>
+.im img {
+    width: 85%;
+    height: 85%;
+    max-width: 220px;
+    max-height: 170px;
+    object-fit: contain;
+    display: block;
+    border-radius: 10px;
+}
+.mh .im img{max-width:80%;max-height:68px;object-fit:contain;border-radius:6px}
+.bc .im img{max-width:55%;max-height:115px;object-fit:contain;border-radius:8px}
+.bc .bi h3{display:flex;align-items:center;gap:10px}
+.bc .bi h3 img{height:26px;width:auto;max-width:70px;object-fit:contain}
+</style>
+<style>
+/* ================= HOME: e-commerce image ================= */
+#v-home{
+  background:url("home-bg.jpg") center/cover fixed no-repeat,
+             linear-gradient(135deg,#2f6fa8,#4fa3d9 50%,#2f6fa8);
+  animation:none;
+}
+#v-home::before{
+  content:"";position:absolute;top:0;left:0;right:0;bottom:0;
+  width:auto;height:auto;border-radius:0;transform:none;animation:none;
+  pointer-events:none;z-index:0;
+  background:linear-gradient(180deg,rgba(8,40,90,.5),rgba(8,40,90,.3) 40%,rgba(8,40,90,.55));
+}
+
+/* ============ PRODUCTS + MODELS: blue doodle ============ */
+#v-products,#v-models{
+  background:linear-gradient(135deg,#27b0f5,#4fc3f7 50%,#27b0f5);
+  animation:none;
+}
+#v-products::before,#v-models::before{
+  content:"";position:absolute;top:0;left:0;right:0;bottom:0;
+  width:auto;height:auto;border-radius:0;transform:none;animation:none;
+  pointer-events:none;z-index:0;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cg fill='none' stroke='white' stroke-opacity='.85' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cg transform='translate(55 55) rotate(-14)'%3E%3Crect x='-14' y='-26' width='28' height='52' rx='5'/%3E%3Cpath d='M-6 20H6'/%3E%3C/g%3E%3Cg transform='translate(190 50) rotate(6)'%3E%3Crect x='-26' y='-18' width='52' height='34' rx='3'/%3E%3Cpath d='M-32 22H32L26 16H-26Z'/%3E%3C/g%3E%3Cg transform='translate(330 60)'%3E%3Ccircle r='26'/%3E%3Cellipse rx='11' ry='26'/%3E%3Cpath d='M-26 0H26M-22 -12H22M-22 12H22'/%3E%3C/g%3E%3Cg transform='translate(125 115) rotate(15) scale(.7)'%3E%3Cpolygon points='0,-22 6,-7 22,-7 9,3 14,19 0,9 -14,19 -9,3 -22,-7 -6,-7'/%3E%3C/g%3E%3Cg transform='translate(268 112) scale(.8)'%3E%3Ccircle cx='-12' cy='-12' r='7'/%3E%3Ccircle cx='12' cy='12' r='7'/%3E%3Cpath d='M14 -18L-14 18'/%3E%3C/g%3E%3Cg transform='translate(60 175) rotate(10)'%3E%3Cpath d='M-20 -14H20L24 26H-24Z'/%3E%3Cpath d='M-10 -14V-22a10 10 0 0 1 20 0V-14'/%3E%3C/g%3E%3Cg transform='translate(200 170) rotate(-7)'%3E%3Crect x='-30' y='-14' width='60' height='28' rx='4'/%3E%3Cpath d='M-20 4H-6M2 4H20'/%3E%3C/g%3E%3Cg transform='translate(335 180) rotate(12)'%3E%3Crect x='-26' y='-16' width='52' height='34' rx='5'/%3E%3Ccircle cy='1' r='10'/%3E%3Cpath d='M-10 -16L-6 -24H6L10 -16'/%3E%3C/g%3E%3Cg transform='translate(125 245) rotate(-12)'%3E%3Crect x='-28' y='-18' width='56' height='36' rx='5'/%3E%3Cpath d='M-28 -6H28M-20 8H-4'/%3E%3C/g%3E%3Cg transform='translate(268 245)'%3E%3Ccircle r='14'/%3E%3Cpath d='M-6 0H6M0 -6V6'/%3E%3C/g%3E%3Cg transform='translate(65 310) rotate(4)'%3E%3Cpath d='M-30 -22H-20L-10 14H22L28 -10H-16'/%3E%3Ccircle cx='-6' cy='24' r='4'/%3E%3Ccircle cx='18' cy='24' r='4'/%3E%3C/g%3E%3Cg transform='translate(195 300) rotate(-6)'%3E%3Cpath d='M-22 6V-2a22 22 0 0 1 44 0V6'/%3E%3Crect x='-28' y='2' width='12' height='20' rx='4'/%3E%3Crect x='16' y='2' width='12' height='20' rx='4'/%3E%3C/g%3E%3Cg transform='translate(330 305) rotate(10)'%3E%3Crect x='-14' y='-16' width='28' height='32' rx='8'/%3E%3Cpath d='M-8 -16L-6 -28H6L8 -16M-8 16L-6 28H6L8 16'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E") 0 0/400px 400px repeat;
+}
+
+/* ============ COMMON: Home + Products + Models ============ */
+#v-home::after,#v-products::after,#v-models::after{display:none}
+#v-home>.gd,#v-products>.gd,#v-models>.gd{display:none}
+#v-home>*,#v-products>*,#v-models>*{position:relative;z-index:1}
+
+/* headings + text */
+#v-home .hero h1,#v-home .sec h2,
+#v-products .hero h1,#v-products .sec h2,#v-models .sec h2{
+  background:none;-webkit-background-clip:border-box;background-clip:border-box;
+  color:#fff;-webkit-text-fill-color:#fff;text-shadow:0 2px 14px rgba(8,40,90,.55)}
+#v-home .sec h2::after,#v-products .sec h2::after,#v-models .sec h2::after{background:#fff}
+#v-home .hero p,#v-home .sub,#v-products .hero p,#v-products .sub,#v-models .sub{color:#eaf6ff}
+#v-models .back{color:#fff}
+
+/* search bar */
+#v-home .sb,#v-products .sb{background:rgba(255,255,255,.95);border:1px solid #fff;box-shadow:0 12px 40px rgba(8,40,90,.3)}
+#v-home .sb input,#v-products .sb input{color:#0b2a55}
+#v-home .sb input::placeholder,#v-products .sb input::placeholder{color:#5b7aa5}
+
+/* buttons */
+#v-home .btn,#v-products .btn,#v-models .btn{background:linear-gradient(90deg,#1d4ed8,#0ea5e9);box-shadow:0 6px 20px rgba(8,40,90,.35)}
+#v-home .btn:hover,#v-products .btn:hover,#v-models .btn:hover{background:linear-gradient(90deg,#1e40af,#0284c7)}
+
+/* chips */
+#v-products .chips button{background:rgba(9,38,100,.62);border-color:rgba(255,255,255,.35);color:#fff}
+#v-products .chips button:hover{border-color:#fff}
+#v-products .chips button.on{background:linear-gradient(90deg,#1d4ed8,#0ea5e9);border-color:#fff}
+
+/* cards */
+#v-home .cat,#v-home .mc,#v-home .bc,#v-home .why .card,
+#v-products .bc,#v-models .bc,#v-models .mc{
+  background:rgba(9,38,100,.62);border:1px solid rgba(255,255,255,.35);box-shadow:0 10px 30px rgba(8,40,90,.3)}
+#v-home .cat:hover,#v-home .mc:hover,#v-home .why .card:hover,
+#v-products .bc:hover,#v-models .bc:hover,#v-models .mc:hover{border-color:#fff}
+#v-products .bi small{color:#bfe6ff}
+#v-home .pills span,#v-products .pills span,#v-models .pills span{background:rgba(255,255,255,.18);color:#fff}
+#v-home .pr em,#v-models .pr em{background:rgba(255,255,255,.2);color:#fff}
+#v-models .pr b{background:none;-webkit-text-fill-color:#fff;color:#fff}
+#v-products .empty,#v-models .empty{background:rgba(9,38,100,.62);border:1px solid rgba(255,255,255,.35);color:#fff}
+
+@media(max-width:700px){
+  #v-home{background-attachment:scroll}
+  #v-products::before,#v-models::before{background-size:320px 320px}
+}
+/* ===== DEAL CARDS (names only) ===== */
+.dl{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 20px;-webkit-overflow-scrolling:touch}
+.dc{flex:0 0 min(280px,78vw);scroll-snap-align:start;display:flex;flex-direction:column;gap:8px;padding:22px 22px 0;border-radius:26px;overflow:hidden;background:linear-gradient(180deg,#fff,#d6e2f1);color:#0b2a55;box-shadow:0 12px 32px rgba(8,40,90,.35);transition:transform .25s}
+.dc:hover{transform:translateY(-4px)}
+.dc .st{font:700 1.75rem/1.15 Sora,sans-serif;color:#0b2a55}
+.dc .sp{font-size:.95rem;color:#355a8a}
+.dc .bn{font:700 1.35rem Sora,sans-serif;color:#0b2a55;margin-bottom:14px}
+.dc .of{margin:auto -22px 0;padding:11px 22px;background:#0b2a55;color:#fff;font-weight:600;font-size:.9rem}
+.bc .im,.mc .im,.mh .im{display:none}
+</style>
+
+<script>
+function modelCard(p){
+ return '<article class="mc"><div class="cb"><small class="mut">'+p.brand+'</small><h3>'+p.name+'</h3><div class="rt">★ '+p.rating+'</div><div class="pr"><b>'+fmt(p.price)+'</b><s>'+fmt(p.orig)+'</s><em>'+off(p)+'% off</em></div><div class="pills">'+p.feat.slice(0,2).map(f=>'<span>'+f+'</span>').join('')+'</div><button class="btn" data-p="'+p.id+'">View</button></div></article>';
+}
+function renderDeals(){
+ const g={};
+ P.filter(p=>cur=='All'||p.cat==cur).forEach(p=>{(g[p.brand+'|'+p.cat]=g[p.brand+'|'+p.cat]||[]).push(p)});
+ const c=Object.values(g).map(a=>({a,best:a.reduce((x,y)=>off(y)>off(x)?y:x),min:Math.min(...a.map(p=>p.price)),mx:Math.max(...a.map(off))})).sort((x,y)=>y.mx-x.mx).slice(0,8);
+ $('#dt').textContent=cur=='All'?'Top deals':cur+' deals';
+ $('#deals').innerHTML=c.map(x=>{const b=x.best;
+  return '<a class="dc" href="#models?b='+enc(b.brand)+'&c='+enc(b.cat)+'"><div class="st">Starting<br>'+fmt(x.min)+'*</div><div class="sp">'+b.feat[0]+'</div><div class="bn">'+b.brand+' '+b.cat+'</div><div class="of">Up to '+x.mx+'% off · compare 4 stores</div></a>'
+ }).join('');
+}
+const _rb=renderBrands;
+renderBrands=function(){_rb();renderDeals()};
+if(!$('#v-products').hidden)renderBrands();
+</script>
+</body>
+</html>
